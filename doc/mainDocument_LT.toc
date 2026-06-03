@@ -1,0 +1,23 @@
+\babel@toc {lithuanian}{}\relax 
+\contentsline {section}{\nameref {sec:keywords}}{3}{section*.1}%
+\contentsline {section}{Santrauka}{4}{section*.2}%
+\contentsline {section}{Summary}{5}{section*.3}%
+\contentsline {section}{\nameref {sec:intro}}{6}{section*.4}%
+\contentsline {section}{\numberline {1}Literatūros analizė}{7}{section.1}%
+\contentsline {section}{\numberline {2}Teorinis pagrindas}{9}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Rekurentinių diagramų analizė}{9}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Išgyvenamumo analizė}{10}{subsection.2.2}%
+\contentsline {section}{\numberline {3}Duomenys ir metodai}{12}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Naudojami duomenys}{12}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Požymių skaičiavimas}{12}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Eksperimentai ir modelių vertinimas}{12}{subsection.3.3}%
+\contentsline {section}{\numberline {4}Rezultatai ir aptarimas}{14}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Akselerometrijos signalo vizualizacija}{14}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}RQA rodiklių pasiskirstymas pagal mirties statusą}{14}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Išgyvenamumo analizė pagal RQA kvartilius}{15}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Koreliacijos tarp tradicinių ir RQA rodiklių}{17}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}RQA parametrų palyginimas ir kryžminė validacija}{18}{subsection.4.5}%
+\contentsline {subsection}{\numberline {4.6}Aptarimas}{19}{subsection.4.6}%
+\contentsline {section}{\nameref {sec:conclu}}{20}{section*.12}%
+\contentsline {section}{\nameref {sec:future}}{21}{section*.13}%
+\contentsline {section}{\nameref {sec:aideclare}}{22}{section*.14}%

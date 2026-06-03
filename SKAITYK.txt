@@ -1,0 +1,17 @@
+Autorius:  Andrius Jedik
+Programa:  Kompiuterinis modeliavimas, I kursas
+Vadovas:   Tadas Meškauskas
+Tema (LT): Algoritmų analizė medicininių signalų diagnostikai
+Tema (EN): Algorithm analysis for medical signal diagnostics
+
+Elektroninės versijos turinys
+==============================
+
+doc/
+  Darbo tekstas PDF formatu, LaTeX šaltiniai ir iliustracijos.
+
+src/
+  Python išeities kodas. Instrukcija paleisti: žr. src/README.txt
+
+bin/
+  (Netaikoma – darbas vykdomas kaip Python skriptų rinkinys.)

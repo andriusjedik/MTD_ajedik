@@ -1,0 +1,11 @@
+Atlikus RQA metodų taikymą NHANES akselerometrijos signalams ir palyginimą su tradiciniais prognozavimo modeliais, formuluojamos šios išvados:
+
+\begin{enumerate}
+  \item RQA algoritmas su parametrais $D = 3$, $d = 24\,$h ir $\mathrm{RR} \approx 5\,\%$ slenksčiu sėkmingai pritaikytas visų respondentų valandinėms aktyvumo sekoms. Penki iš šešių rodiklių (DET, L, ENTR, LAM, TT) statistiškai reikšmingai skiriasi tarp gyvų ir mirusių respondentų grupių (Wilcoxon $p < 0{,}001$). RR neatskiria grupių, nes dauguma reikšmių telkiasi ties slenkstine verte.
+
+  \item Kaplan-Meier analizė pagal visų šešių RQA rodiklių kvartilius atskleidžia ryškiai besiskiriančias išgyvenamumo trajektorijas. Žemo kvartilio grupėse galutinis mirtingumas siekia 13--17\%, aukšto -- apie 4--5\%. Stipriausią atskirtį demonstravo LAM (log-rank $p = 4{,}4 \times 10^{-45}$). Respondentai su mažiau struktūrizuotu, nereguliariausiu aktyvumu pasižymi didesne ilgalaikio mirtingumo rizika.
+
+  \item Koreliacijos analizė parodė, kad dauguma RQA ir tradicinių požymių porų koreliuoja silpnai ($|r| < 0{,}3$), patvirtindama, kad RQA fiksuoja prieš tai niekur kitur netirta aktyvumo signalo dinaminę struktūrą, kurios tradiciniai vidurkiai neapima.
+
+  \item Cox regresijos kryžminė validacija parodė, kad tradicinis modelis ($C = 0{,}767$) lenkia gryną RQA modelį ($C = 0{,}675$), tačiau kombinuotas modelis ($C = 0{,}775$) nuosekliai viršija abu. Skirtumas su Leroux ir kt.~\cite{leroux2024nhanes}, pasiekusiais $C = 0{,}790$ su tais pačiais duomenimis ir demografinėmis kovariatomis, yra tik $0{,}015$ -- nepaisant to, kad šiame darbe demografiniai kintamieji nenaudoti.
+\end{enumerate}

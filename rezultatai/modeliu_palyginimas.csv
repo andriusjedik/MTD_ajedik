@@ -1,0 +1,4 @@
+Modelis,Požymiai,n,C-statistika
+Tradicinis,"vmu_vidurkis, vmu_std, met_vidurkis, miegas_dalis, nedeva_dalis",9938,0.764
+RQA,"RR, DET, L, ENTR, LAM, TT",9938,0.6583
+Kombinuotas,"vmu_vidurkis, vmu_std, met_vidurkis, miegas_dalis, nedeva_dalis, RR, DET, L, ENTR, LAM, TT",9938,0.7682

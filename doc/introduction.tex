@@ -1,0 +1,15 @@
+Fizinis aktyvumas yra vienas svarbiausių mūsų pačių valdomu sveikatos veiksnių~\cite{warburton2006health}. Akselerometrija, tai objektyvus fizinio aktyvumo matavimo metodas, kuris per pastarąjį dešimtmetį vis populiarėja kaip sveikatos tyrimų įrankis. JAV Nacionalinis sveikatos ir mitybos tyrimas (NHANES), vykdomas nuo 1999 metų ir kasmet apimantis apie dešimt tūkstančių dalyvių, sukaupė unikalų akselerometrijos duomenų rinkinį, susietą su ilgalaike korespondentų bendrinės sveikatos rodiklių ir mirčių statistika, sudarantį galimybę tirti fizinio aktyvumo ryšį su mirtingumu.
+
+Tradiciniai akselerometrijos analizės metodai remiasi statistiniais dydžiais kaip vidurkiai, standartiniai nuokrypiai, vidutinio arba aukšto intensyvumo fizinio aktyvumo (angl. moderate-to-vigorous physical activity) atkarpomis. Tačiau šie metodai ignoruoja pačią signalo struktūrą – ritmiškumą, reguliarumą, netiesines ir dinamines atkarpas. Rekurentinių diagramų analizė (RQA)~\cite{zbilut1992embeddings,webber1994dynamical} yra netiesinės dinamikos metodas, leidžiantis tirti laiko eilučių rekurentines savybes ir išgauti kiekybinius rodiklius, apibūdinančius sistemos sudėtingumą ir reguliarumą.
+
+Darbo tikslas yra ištirti ar apskaičiuoti RQA rodikliai naudojant NHANES PAXHR akselerometrijos signalą, gali papildyti arba pranokti tradicinius fizinio aktyvumo rodiklius mirtingumo prognozavime.
+
+Šiam tikslui pasiekti sprendžiami šie uždaviniai:
+\begin{enumerate}
+  \item Sukurti automatizuotą duomenų apdorojimo mechanizmą NHANES PAXHR ir mirčių duomenims susieti.
+  \item Apskaičiuoti šešis RQA rodiklius kiekvienam respondentui iš valandinės aktyvumo sekos.
+  \item Palyginti tradicinių ir RQA rodiklių prognozinę vertę Cox proporcingų rizikų modeliu ir kitų žmonių publikuotais rezultatais. 
+  \item Vizualizuoti RQA rodiklių pasiskirstymą ir ryšį su mirtingumu.
+\end{enumerate}
+
+Pirmiausia apžvelgiama susijusi mokslinė literatūra apie akselerometriją populiacijos tyrimuose, RQA metodologiją ir mirtingumo analizę. Toliau aprašomi naudojami duomenys, RQA algoritmo realizacija ir statistinis modelis. Paskui pateikiami eksperimentų rezultatai ir jų aptarimas. Darbo pabaigoje suformuluotos išvados ir ateities tyrimų gairės.

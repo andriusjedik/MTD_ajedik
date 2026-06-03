@@ -1,0 +1,27 @@
+\subsection{Naudojami duomenys}
+
+Analizėje naudojami JAV Nacionalinio sveikatos ir mitybos tyrimo (NHANES) 2011--2014 metų dviejų ciklų valandiniai akselerometrijos duomenys: PAXHR\_G.XPT (ciklas G, 2011--2012, 122\,MB) ir PAXHR\_H.XPT (ciklas H, 2013--2014, 138\,MB)~\cite{nhanes2011paxhr,nhanes2013paxhr}. Kiekviena eilutė atitinka vieną respondento stebėjimo valandą. Pagrindinis naudojamas duomenų stulpas PAXAISMH, tai aktyvumo intensyvumo suma per valandą.
+
+Mirties statusas gautas iš JAV Ligų kontrolės ir prevencijos centrų (angl. Centers for Disease Control and Prevention) Linked Mortality failų (2019 m. atnaujinimas)~\cite{nhanes_mortality}. Svarbiausi kintamamieji yra mirties statusas MORTSTAT ($0$ -- gyvas, $1$ -- miręs) ir stebėjimo trukmė mėnesiais PERMTH\_INT. Akselerometrijos ir mirčių lentelės sujungtos pagal SEQN (unikalų respondento numerį). Duomenyse buvo pašalinti respondentai su neapibrėžtu MORTSTAT ir tie, kurių bendra stebėjimo trukmė mažesnė nei 72 valandos. Galutinė imtis po visų duomenų tvarkymo yra $n = 9{,}938$ respondentų.
+
+\subsection{Požymių skaičiavimas}
+
+Šiame darbe buvo pasirinkti penki tradiciniai laiko eilutės požymiai, kuriuos taip pat galime surasti ir kituose akselerometrijos tyrimuose. Jie yra PAXAISMH valandų vidurkis, standartinis nuokrypis, vidutinis metabolinis ekvivalentas (angl. metabolic equivalent of task), miego minučių dalis valandoje (PAXSWMH) ir nedėvėjimo minučių dalis (PAXNWMH). Su šiais rodikliais sudarysime tradicinį prognozavimo modelį. Taip pat juos kombinuosime kartu su RQA rodikliais, kad gauti dar vieną imtį.
+
+RQA požymiai buvo apskaičiuojami atskirai kiekvienam respondentui. PAXAISMH seka paverčiama rekurentine matrica su parametrais $D$, $d$ ir $L_2$ metrika. Slenkstis $\varepsilon$ parenkamas automatiškai, kad $\mathrm{RR} \approx 5\,\%$, pagal rekomendaciją (žr. \ref{sec:teorija} skyrių). Iš kiekvienos matricos apskaičiuojami šeši RQA rodikliai: RR, DET, L, ENTR, LAM, TT. Algoritmas realizuotas Python / NumPy pagalba. Viso $n = 9{,}938$ respondentų skaičiavimas vienam parametrų rinkiniui trunka apie 15--20 minučių.
+
+\subsection{Eksperimentai ir modelių vertinimas}
+
+Siekiant įvertinti RQA parametrų parinkimo jautrumą, atlikti trys eksperimentai su skirtingomis $D$ ir $d$ reikšmėmis:
+\begin{enumerate}
+  \item \textbf{E1} -- $D = 2$, $d = 12\,$h: dvimatis aplinkos atkūrimas su pusės paros vėlinimu;
+  \item \textbf{E2} -- $D = 3$, $d = 24\,$h: pagrindinis eksperimentas, cirkadinė struktūra;
+  \item \textbf{E3} -- $D = 4$, $d = 24\,$h: keturmatis atkūrimas su paros vėlinimu.
+\end{enumerate}
+Kiekviename eksperimente RQA rodikliai apskaičiuoti atsitiktinėje $n = 2{,}000$ respondentų imtyje (fiksuotas seed = 42 atkartojamumui).
+
+Mirtingumo prognozavimui sudaryti trys Cox modeliai, realizuoti naudojant lifelines biblioteką~\cite{davidson-pilon2019lifelines}.
+Lifelines, tai atviro kodo Python biblioteka, skirta išgyvenamumo analizei. Ji įgyvendina Cox proporcingų rizikų modelį, Kaplan-Meier įvertinimą ir log-rank testą, automatiškai tvarkydama respondentų stebėjimus. Sudaryti trys modeliai: Tradicinis (5 tradiciniai požymiai), RQA (6 RQA rodikliai) ir Kombinuotas (visi 11 požymių). Visi kintamieji standartizuojami ($z$-skalėje). Tai yra daroma, nes $\boldsymbol{\beta}$ būtų per daug skirtingo dydžio. 
+
+Modelių prognozavimo tikslumas vertinamas Harrell'o C-statistika, apskaičiuojama 5-fold kryžminės validacijos būdu.
+Kryžminė validacija leidžia įvertinti modelio tikslumą nepriklausomai nuo mokymo duomenų, nes visa imtis padalijama į 5 lygias dalis (angl. \textit{fold}). Kiekvieno dalijimo metu modelis apmokomas ant likusių keturių dalių, o C-statistika apskaičiuojama ant penktosios, iki tol nematytos dalies. Procedūra kartojama 5 kartus, taip kiekviena dalis po vieną kartą tampa testavimo aibe. Galutinis rezultatas, tai 5-fold C-statistikų vidurkis ir standartinis nuokrypis, atspindintis tiek vidutinį tikslumą, tiek jo stabilumą. Galiausiai grupių išgyvenamumo kreivių skirtumai papildomai tikrinami log-rank testu.

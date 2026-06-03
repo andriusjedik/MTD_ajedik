@@ -1,0 +1,69 @@
+% Magistro darbas – Andrius Jedik, 2026
+\documentclass[a4paper,12pt,fleqn]{article}
+\input{allPacks}
+
+\newtoggle{inLithuanian}
+\settoggle{inLithuanian}{true}
+
+\newtoggle{needPreface}
+\settoggle{needPreface}{false}
+
+\newtoggle{signaturesOnTitlePage}
+\settoggle{signaturesOnTitlePage}{true}
+
+\input{macros}
+
+\begin{document}
+
+\depttitlepage{%
+  Magistro baigiamasis darbas%
+}{%
+  Algoritmų analizė medicininių signalų diagnostikai\\
+  {\small Analysis of Algorithms for Medical Signal Diagnostics}%
+}{%
+  Andrius Jedik%
+}
+{}{}{}{}
+{prof. dr. Tadas Meškauskas}
+
+\tableofcontents
+
+\sectionWithoutNumber{Sutartinis terminų žodynas}{keywords}
+\input{terminai}
+
+\bothabstracts{\input{abstract}}%
+{Analysis of Algorithms for Medical Signal Diagnostics}%
+{\input{abstractEN}}
+
+\newpage
+\sectionWithoutNumber{\keyWordIntroduction}{intro}
+\input{introduction}
+
+\newpage
+\section{Literatūros analizė}\label{sec:literatura}
+\input{skyrius1}
+
+\newpage
+\section{Teorinis pagrindas}\label{sec:teorija}
+\input{skyrius2}
+
+\newpage
+\section{Duomenys ir metodai}\label{sec:metodai}
+\input{skyrius3}
+
+\newpage
+\section{Rezultatai ir aptarimas}\label{sec:rezultatai}
+\input{skyrius4}
+
+\sectionWithoutNumber{\keyWordConclusions}{conclu}
+\input{conclusions}
+
+\sectionWithoutNumber{Ateities tyrimų gairės}{future}
+\input{ateitis}
+
+\sectionWithoutNumber{\keyWordAIdeclaration}{aideclare}
+\input{aiusage}
+
+\referenceSources{literatureSources}
+
+\end{document}

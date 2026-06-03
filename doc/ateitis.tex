@@ -1,0 +1,16 @@
+Remiantis darbe gautais rezultatais, identifikuojamos šios perspektyvios ateities tyrimų kryptys:
+
+\begin{enumerate}
+  \item \textbf{Minutiniai duomenys.} Šiame darbe naudoti valandiniai suvestiniai duomenys (PAXHR). Minutinių NHANES akselerometrijos duomenų (PAXMIN) naudojimas leistų RQA skaičiuoti aukštesne laiko raiška, potencialiai atskleidžiant smulkesnes dinamines struktūras.
+
+  \item \textbf{RQA parametrų optimizavimas.} Vėlinimas $d = 24\,$h ir matmuo $D = 3$ pasirinkti remiantis biologine logika, ne duomenimis. Automatizuotas $d$ ir $D$ per galėtų pagerinti RQA rodiklių jautrumą.
+
+  \item \textbf{Respondentų medicininiai duomenys.} Amžius, lytis, nutukimas ir ligos (diabetas, hipertenzija) yra stiprūs mirtingumo prognozės rodikliai. Jų įtraukimas į Cox modelį leistų įvertinti RQA nepriklausomą indėlį kontroliuojant šiuos kintamuosius.
+
+  \item \textbf{Kiti signalai.} NHANES PAXHR taip pat apima metabolinį ekvivalentą, miego ir nedėvėjimo duomenis. RQA taikymas šiems signalams atskirai arba kombinuotai (daugiamatis RQA) galėtų atskleisti papildomų įžvalgų.
+
+  \item \textbf{Sudėtingesni išgyvenamumo modeliai.} Šiame darbe naudota tiesinė Cox regresija, kuri nefiksuoja netiesiogių RQA požymių sąveikų. Lankstesni metodai Random Survival Forest arba XGBoost, galimai galėtų geriau išnaudoti RQA signalą ir padidintų kombinuoto modelio tikslumą.
+
+  \item \textbf{Konvoliuciniai neuroniniai tinklai.} Vienmačiai CNN (1D-CNN) gali būti taikomi tiesiogiai neapdorotai PAXAISMH laiko eilutei arba galima būtų naudoti rekurentinių diagramų paveikslus tiesiogiai apmokinti konvoliuciniam tinklui.
+
+\end{enumerate}

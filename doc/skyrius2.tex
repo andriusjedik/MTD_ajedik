@@ -1,0 +1,54 @@
+\subsection{Rekurentinių diagramų analizė}
+
+Rekurentinė diagrama (angl. recurrence plot) yra dvimatė dvejetainė matrica, kurioje taškas $(i, j)$ yra juodas tada ir tik tada, kai laiko eilutės būsenos $i$ ir $j$ yra rekurentinių fazių erdvėje~\cite{eckmann1987recurrence}: 
+\begin{equation}
+  R_{i,j} = \Theta\!\left(\varepsilon - \|\mathbf{x}_i - \mathbf{x}_j\|\right), \qquad i,j = 1,\dots,N,
+  \label{eq:rp}
+\end{equation}
+kur $\mathbf{x}_i \in \mathbb{R}^D$ -- fazių erdvės būsenos vektorius, gautas vėlinimo koordinačių metodu (žr. \ref{eq:embedding} formulę), $\varepsilon$ -- slenkstis, o $\Theta(\cdot)$ -- Heavisaido funkcija.
+
+Fazių erdvės vektoriai $\mathbf{x}_i$ sudaromi vėlinimo koordinačių metodu (Takens~\cite{takens1981detecting}), kuris leidžia vienos stebimos sekos pagrindu atkurti sistemos dinamines savybes:
+\begin{equation}
+  \mathbf{x}_i = \bigl(x_i,\; x_{i+d},\; x_{i+2d},\; \dots,\; x_{i+(D-1)d}\bigr),
+  \label{eq:embedding}
+\end{equation}
+kur $D$ -- signalo būsenų dimensija, $d$ -- vėlinimo parametras. Šiame darbe naudojama $D = 3$, $d = 24\,$h (paros ciklas), o slenkstis $\varepsilon$ parenkamas automatiškai, kad rekurentinė norma $\mathrm{RR} \approx 5\,\%$~\cite{marwan2007recurrence}.
+
+Iš rekurentinės matricos $\mathbf{R}$ apskaičiuojami šeši kiekybiniai RQA rodikliai~\cite{zbilut1992embeddings,webber1994dynamical}:
+
+\begin{itemize}
+  \item $\mathrm{RR} = \frac{1}{N^2}\sum_{i,j}R_{i,j}$ -- rekurentinė norma (juodų taškų dalis).
+  \item $\mathrm{DET} = \frac{\displaystyle\sum_{l \geq l_{\min}} l\,P(l)}{\displaystyle\sum_{i,j}R_{i,j}}$ -- determinizmas ($P(l)$ -- įstrižainių ilgio histograma, $l_{\min} = 2$).
+  \item $\mathrm{L} = \frac{\displaystyle\sum_{l \geq l_{\min}} l\,P(l)}{\displaystyle\sum_{l \geq l_{\min}} P(l)}$ -- vidutinis įstrižainės ilgis.
+  \item $\mathrm{ENTR} = -\sum_{l \geq l_{\min}} p(l) \ln p(l)$ -- Shannon entropija įstrižainių pasiskirstymui.
+  \item LAM -- laminarumas: taškų, sudarančių vertikalias linijas, dalis.
+  \item TT -- vidutinis vertikalios linijos ilgis.
+\end{itemize}
+
+\ref{fig:rp_paxhr} paveiksle pavaizduota tipinio NHANES respondento rekurentinė diagrama.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\linewidth]{../figures/rekurentine_diagrama_paxhr.pdf}
+  \caption{NHANES PAXHR akselerometrijos signalo rekurentinė diagrama ($D=3$, $d=24\,$h, $\mathrm{RR}\approx 5\,\%$). Lygiagretinės šoninės įstrižainės rodo cirkadinį periodiškumą.}
+  \label{fig:rp_paxhr}
+\end{figure}
+
+Diagramoje aiškiai matomas paros ciklo periodiškumas. Šoninės įstrižainės, lygiagrečios pagrindinei, atsiranda kas 24 valandas ir atspindi tai, kad dienos metu aktyvumas kinta panašiai iš dienos į dieną. Vertikalūs tamsūs blokai, tai miego periodai, kai signalas ilgai lieka tose pačiose būsenose. Šios struktūros kiekybiškai apibūdina RQA rodikliai. DET ir LAM aukštos reikšmės rodo reguliarų, pasikartojantį aktyvumą, o žema ENTR rodo mažą dinamikos sudėtingumą.
+
+\subsection{Išgyvenamumo analizė}
+
+Mirtingumo prognozavimo uždavinys skiriasi nuo įprastos regresijos dėl cenzūruotų stebėjimų. Dalis respondentų tyrimo pabaigoje dar buvo gyvi, todėl tikslus jų mirties laikas nežinomas -- žinoma tik tai, kad jie išgyveno bent tiek, kiek buvo stebimi. Išgyvenamumo analizės metodai šią neapibrėžtą informaciją įtraukia į modelį, o ne ignoruoja.
+
+Cox proporcingų rizikų modelis~\cite{cox1972regression} aprašo momentinį mirties pavojų -- tikimybę mirti trumpame laiko intervale $[t, t+\Delta t)$, jeigu respondentas išgyveno iki momento $t$:
+\begin{equation}
+  h(t \mid \mathbf{z}) = h_0(t)\exp\!\bigl(\boldsymbol{\beta}^\top \mathbf{z}\bigr).
+  \label{eq:cox}
+\end{equation}
+Čia $\mathbf{z}$ -- respondento požymių vektorius, t.y. iš jo akselerometrijos duomenų apskaičiuotų rodiklių (DET, ENTR ir kt.) rinkinys. $h_0(t)$ -- bazinis pavojus, parodantis kaip mirties rizika kinta laike visai populiacijai, neatsižvelgiant į jokius rodiklius. $\boldsymbol{\beta}$ -- regresijos koeficientai, nusakantys kiekvieno rodiklio įtaką. Eksponentinė forma užtikrina, kad pavojus visada teigiamas. Pagrindinė modelio prielaida yra, jog dviejų respondentų pavojų santykis $h(t\mid\mathbf{z}_1)/h(t\mid\mathbf{z}_2) = \exp\!\bigl(\boldsymbol{\beta}^\top(\mathbf{z}_1-\mathbf{z}_2)\bigr)$ nekinta laike, t.y. aktyvesnis respondentas išlieka santykinai saugesnis per visą stebėjimo laikotarpį.
+
+Modelio gebėjimas atskirti didelės ir mažos rizikos respondentus įvertinamas Harrell'o C-statistika~\cite{harrell1982evaluating}.
+Imama kiekviena galima dviejų respondentų pora ir tikrinama ar respondentas, kuriam modelis prognozavo didesnę riziką, iš tiesų mirė anksčiau. C-statistika yra tokių teisingai įvertintų porų dalis iš visų porų. $C = 0{,}5$ atitinka atsitiktinį spėjimą, o $C = 1{,}0$ tobulą diskriminaciją. Pagal teoriją modeliai su $C > 0{,}7$ laikomi tinkamai diskriminuojančiais.
+
+Kaplan-Meier įvertinimas~\cite{kaplan1958nonparametric} leidžia vizualiai palyginti respondentų grupes pagal jų išgyvenamumo trajektorijas. Kreivė prasideda nuo $1{,}0$ (visi respondentai gyvi) ir kiekvieną kartą, kai kas nors miršta kreivėje atsiranda laiptelis žemyn. Taip gaunama laiptelinė kreivė, rodanti, kokia dalis grupės išgyveno iki kiekvieno laiko momento. Jei dvi grupės (pvz., aukšto ir žemo DET respondentai) turi skirtingas kreives, tai tos grupės mirtingumas skiriasi. Grupių skirtumų statistinis reikšmingumas tikrinamas log-rank testu.
+Jis lygina, kiek mirčių kiekvienoje grupėje iš tikrųjų įvyko kiekvienu laiko momentu. Jei šis skirtumas pakankamai didelis ($p < 0{,}05$), daroma išvada, kad grupės skiriasi statistiškai reikšmingai.

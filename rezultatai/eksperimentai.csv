@@ -1,0 +1,10 @@
+Eksperimentas,Modelis,C_vid,C_std,n_folds,D,d
+"E1 (D=2, d=12h)",Tradicinis,0.7669,0.0469,5,2,12
+"E1 (D=2, d=12h)",RQA,0.711,0.0753,5,2,12
+"E1 (D=2, d=12h)",Kombinuotas,0.7677,0.0529,5,2,12
+"E2 (D=3, d=24h)",Tradicinis,0.7669,0.0469,5,3,24
+"E2 (D=3, d=24h)",RQA,0.6746,0.1007,5,3,24
+"E2 (D=3, d=24h)",Kombinuotas,0.775,0.0685,5,3,24
+"E3 (D=4, d=24h)",Tradicinis,0.7669,0.0469,5,4,24
+"E3 (D=4, d=24h)",RQA,0.6472,0.0418,5,4,24
+"E3 (D=4, d=24h)",Kombinuotas,0.7706,0.0238,5,4,24

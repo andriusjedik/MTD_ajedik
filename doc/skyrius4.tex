@@ -1,0 +1,106 @@
+\subsection{Akselerometrijos signalo vizualizacija}
+
+\ref{fig:signalas_viz} paveiksle pavaizduota tipinio NHANES respondento PAXAISMH valandinė laiko eilutė per visą stebėjimo laikotarpį. Kiekvienoje dienoje aiškiai matoma ta pati struktūra. Nakties valandos pasižymi itin žemu arba nuliniu aktyvumu. Ryte aktyvumas staigiai pakyla, o dieną pasiekia aukštesnes reikšmes su atskirais aktyvumo protrūkiais. Vakare palaipsniui krenta prieš naują miego periodą. Ši struktūra kartojasi dieną iš dienos ir yra tai, ką RQA rodikliai bando kiekybiškai apibūdinti kiek reguliariai ir aktyviai šis paros ritmas vyksta.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{../figures/signalas_vizualizacija.pdf}
+  \caption{Tipinio NHANES respondento PAXAISMH valandinė laiko eilutė. Vertikalios punktyrinės linijos žymi dienų ribas.}
+  \label{fig:signalas_viz}
+\end{figure}
+
+\subsection{RQA rodiklių pasiskirstymas pagal mirties statusą}
+
+\ref{fig:rqa_pasisk} paveiksle pavaizduoti šeši RQA rodiklių pasiskirstymai atskirai mirusių (MORTSTAT$=1$) ir išgyvenusių (MORTSTAT$=0$) respondentų grupėse.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{../figures/rqa_pasiskirstymas.pdf}
+  \caption{RQA rodiklių pasiskirstymas pagal mirties statusą (NHANES 2011–2014; gyvi $n=9\,047$, mirę $n=891$). Smuikinės diagramos rodo tankio įvertį, o horizontali juosta medianas. Kiekvieno rodiklio y-ašis nepriklausoma.}
+  \label{fig:rqa_pasisk}
+\end{figure}
+
+Mirusiems respondentams būdingas žemesnis DET, L, ENTR, LAM ir TT, rodantis mažiau struktūrizuotą ir pasikartojantį aktyvumo pobūdį.
+RR pasiskirstymas abiejose grupėse panašus -- dauguma reikšmių telkiasi prie rekurentinės normos slenkstinės reikšmės, todėl šis rodiklis grupių neatskiria. Visi kiti rodikliai statistiškai reikšmingai skiriasi tarp grupių (Wilcoxon testo $p < 0{,}001$), patvirtindami, kad RQA fiksuoja mirtingumo rizikai svarbias signalo dinamines savybes.
+
+\subsection{Išgyvenamumo analizė pagal RQA kvartilius}
+
+Respondentai suskirstyti į tris grupes pagal kiekvieną iš šešių RQA rodiklių kvartilius. Kaplan-Meier kreivės (\ref{fig:km_rqa} pav.) rodo statistiškai reikšmingai besiskiriančias išgyvenamumo trajektorijas visuose penkiuose rodikliuose, išskyrus RR (log-rank $p < 0{,}001$).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/km_pagal_rqa.pdf}
+  \caption{Kaplan-Meier išgyvenamumo kreivės pagal visų šešių RQA rodiklių kvartilius. Raudona -- žemas kvartilis, oranžinė -- vidutinis, mėlyna -- aukštas. Log-rank $p$-reikšmės nurodytos kiekviename grafike (žemo ir aukšto kvartilių palyginimas). Prie kiekvienos kreivės galo nurodytas galutinis išgyvenamumo įvertis $\hat{S}$. Grupės mirtingumas stebėjimo laikotarpiu apytiksliai lygus $1 - \hat{S}$ (pvz., $\hat{S} = 0{,}84$ reiškia $\approx 16\%$ mirtingumą).}
+  \label{fig:km_rqa}
+\end{figure}
+
+Penki rodikliai (DET, L, ENTR, LAM, TT) aiškiai atskiria išgyvenamumo trajektorijas. Žemo kvartilio grupėse galutinis mirtingumas siekia 13--17\%, aukšto apie 4--5\%. LAM pasižymi stipriausiu atskyrimu (log-rank $p = 4{,}4 \times 10^{-45}$), o RR -- silpniausiu ($p = 1{,}5 \times 10^{-4}$), kas atitinka ankstesnę išvadą, kad RR reikšmės telkiasi ties slenkstine reikšme ir grupių beveik neatskiria. Tai patvirtina, kad RQA rodikliai (išskyrus RR) fiksuoja mirtingumo rizikai svarbias aktyvumo struktūros savybes.
+
+\subsection{Koreliacijos tarp tradicinių ir RQA rodiklių}
+
+Tradiciniai požymiai: akselerometrinio aktyvumo vidurkis, standartinis nuokrypis, metabolinio ekvivalento vidurkis, miego bei nedėvėjimo laiko dalys buvo apskaičiuoti tiesiogiai iš valandinių PAXHR įrašų. \ref{fig:korel} paveiksle pavaizduota jų Pearson'o koreliacijos matrica su šešiais RQA rodikliais. Juodais rėmeliais paryškintos poros, kurių $|r| > 0{,}3$.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{../figures/koreliacijos_matrica.pdf}
+  \caption{Pearson'o koreliacijos matrica tarp tradicinių akselerometrijos požymių ir RQA rodiklių. Stora juoda linija skiria dvi požymių grupes; juodi rėmeliai žymi $|r| > 0{,}3$.}
+  \label{fig:korel}
+\end{figure}
+
+Dauguma tarpgrupinių porų koreliuoja silpnai ($|r| < 0{,}3$), patvirtindamos RQA papildomumą. Išimtis šiuo atveju yra DET, ENTR ir LAM koreliacija su nedėvėjimo dalimi ($r \approx 0{,}56$). Ilgi nuliniai segmentai, kai prietaisas nenešiojamas, sukuria monotonišką signalą ir dirbtinai didina rekurentinę struktūrą.
+Neigiama koreliacija su miego dalimi ($r \approx {-0{,}4}$) rodo priešingą efektą, kai aktyvūs respondentai miega mažesnę stebėjimo laiko dalį.
+
+\subsection{RQA parametrų palyginimas ir kryžminė validacija}
+
+\ref{tab:cv_rez} lentelėje ir \ref{fig:eksper} paveiksle pateikti visų trijų eksperimentų 5-fold kryžminės validacijos rezultatai ($n = 2{,}000$ atsitiktinė imtis kiekviename eksperimente).
+
+\begin{table}[H]
+  \centering
+  \caption{Trijų eksperimentų 5-fold CV Harrell'o C-statistika (vidurkis $\pm$ std).}
+  \label{tab:cv_rez}
+  \begin{tabular}{llcc}
+    \toprule
+    Eksperimentas & Modelis & C-statistika (vid.) & C-statistika (std.) \\
+    \midrule
+    \multirow{3}{*}{E1: $D=2$, $d=12$\,h}
+      & Tradicinis  & 0{,}767 & 0{,}047 \\
+      & RQA         & 0{,}711 & 0{,}075 \\
+      & Kombinuotas & 0{,}768 & 0{,}053 \\
+    \midrule
+    \multirow{3}{*}{E2: $D=3$, $d=24$\,h}
+      & Tradicinis  & 0{,}767 & 0{,}047 \\
+      & RQA         & 0{,}675 & 0{,}101 \\
+      & Kombinuotas & \textbf{0{,}775} & 0{,}069 \\
+    \midrule
+    \multirow{3}{*}{E3: $D=4$, $d=24$\,h}
+      & Tradicinis  & 0{,}767 & 0{,}047 \\
+      & RQA         & 0{,}647 & 0{,}042 \\
+      & Kombinuotas & 0{,}771 & 0{,}024 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{../figures/eksperimentu_palyginimas.pdf}
+  \caption{Cox modelių 5-fold kryžminė validacija C-statistika trijuose eksperimentuose su standartiniu nuokrypiu. E2 ($D=3$, $d=24$\,h) pasiekia aukščiausią kombinuoto modelio C-statistiką ($0{,}775$).}
+  \label{fig:eksper}
+\end{figure}
+
+Tradicinis modelis vienodas visuose trijuose eksperimentuose ($C = 0{,}767$), nes tradiciniai požymiai nepriklauso nuo RQA parametrų. RQA modelis aukščiausią tikslumą pasiekia E1 ($C = 0{,}711$, $D=2$, $d=12$\,h), tačiau kombinuotas modelis geriausiai veikia E2 ($C = 0{,}775$, $D=3$, $d=24$\,h), patvirtindamas, kad cirkadinė struktūra ($d = 24$\,h) yra informatyviausia mirtingumo prognozavimui. E3 kombinuotas modelis ($C = 0{,}771$) atsilieka nuo E2, o jo std mažiausias ($0{,}024$), jis rodo stabilų, bet šiek tiek silpnesnį signalą.
+
+Svarbu pažymėti, kad visų trijų eksperimentų tradicinio ir kombinuoto modelių pasikliautiniai intervalai iš dalies persidengia, todėl skirtumai tarp eksperimentų statistiškai nevisai patvirtinti.
+
+\subsection{Aptarimas}
+
+Gauti rezultatai atskleidžia dviejų lygmenų vaizdą: stiprų biologinį signalą ir kuklų modelio tikslumo pagerinima.
+
+Biologino signalo kontekste Kaplan-Meier analizė parodė, kad RQA rodikliai, o ypač LAM ir DET, ryškiai skiria išgyvenamumo trajektorijas (log-rank $p$ iki $10^{-45}$). Žemo kvartilio grupėse galutinis mirtingumas siekia 13--17\%, aukšto -- apie 4--5\%. Reiškia, kad aktyvumo signalo dinaminė struktūra, tai kaip reguliariai respondentas juda, o ne tik kiek. Būtent tai  yra biologiškai prasminga ir susijusi su ilgalaike mirtingumo rizika. Koreliacijos matrica patvirtina, kad šis signalas yra nepriklausomas. Dauguma RQA ir tradicinių rodiklių porų koreliuoja silpnai ($|r| < 0{,}3$), vadinasi RQA fiksuoja skirtingą signalo dimensiją, kurios tradiciniai vidurkiai neapima.
+
+Cox regresijos kryžminė validacija rodo kuklesnį, bet nuoseklų vaizdą. Kombinuotas modelis (tradiciniai + RQA) visuose trijuose eksperimentuose lenkia gryną tradicinį ($C = 0{,}775$ prieš $0{,}767$), tačiau skirtumas mažas ir pasikliovimo intervalai persidengia. Tai nereiškia, kad RQA neprideda vertės, bet, kad paprastas tiesinės Cox regresijos modelis negali pilnai išnaudoti netiesioginio, struktūrinio signalo, kurį RQA fiksuoja. Tiesiogiai palyginamas Leroux ir kt.~\cite{leroux2024nhanes} tyrimas su tais pačiais NHANES 2011--2014 duomenimis pasiekė $C = 0{,}790$, tačiau naudojo papildomu demografinius duomenis, kurių šiame darbe nebuvo. Taip pat svarbu paminėti, kad šie rezultatai gauti iš valandinių duomenų. Analogiški tyrimai~\cite{saint-maurice2020associations}, naudojo minutinę raišką, kuri suteikia daugiau struktūros RQA skaičiavimui.
+
+Apibendrinant RQA metodas fiksuoja akselerometrijos signalo dinaminę struktūrą, kuri yra biologiškai prasminga ir tradiciniais rodikliais neapimama. Šis darbas yra pradinio duomenų išmėginimo pobūdžio. Kiek iš šio signalo galima išgauti tikslesniems prognoziniams modeliams, tai ateities tyrimų (magistrinio darbo) klausimas.
+
+Parametrų palyginmo analizė parodė, kad $D=3$, $d=24$\,h yra optimalus pasirinkimas NHANES PAXHR duomenims. Cirkadinė struktūra ($d=24$\,h) leidžia RQA fiksuoti kasdienio aktyvumo ritmo reguliarumą, o $D=3$ suteikia pakankamą fazių erdvės dimensiją neįtraukiant perteklinio triukšmo.
+
+Pabaigai verta paminėti apribojimus. Šiame darbe neatlikta respondentų sveikatos duomenų (amžiaus, lyties, ligos istorijos) kontrolė, todėl gautos C-statistikos galėtų būti dar tikslesnės įvertinus respondentų turimus duomenis. Parametrų palyginimas atliktas ant $n=2{,}000$ poaibio, todėl tikslūs skaičiai gali šiek tiek skirtis naudojant kitokius poaibius. Taip pat būtų verta Cox analzę praplėsti iki daugianarės Cox regresijos.
